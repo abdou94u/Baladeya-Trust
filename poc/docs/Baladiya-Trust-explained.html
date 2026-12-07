@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baladiya-Trust — How to understand it</title>
+<style>
+  :root{
+    --ink:#0d1b22;
+    --ink-2:#33474f;
+    --muted:#6b7c85;
+    --line:#e2e8ec;
+    --bg:#fbfcfd;
+    --card:#ffffff;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f2;
+    --warn:#a16207;
+    --warn-soft:#fdf6e3;
+    --danger:#b42318;
+    --danger-soft:#fef3f2;
+    --ok:#15803d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-feature-settings:"kern" 1;
+  }
+  .page{max-width:1040px;margin:0 auto;padding:56px 28px 96px}
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:650;margin:0 0 14px;
+  }
+  h1{
+    font-size:44px;line-height:1.1;letter-spacing:-.02em;
+    margin:0 0 18px;font-weight:750;
+  }
+  h1 span{color:var(--accent)}
+  .lede{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:66ch;margin:0}
+  .meta{
+    display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;
+    font-size:13px;color:var(--muted);
+  }
+  .meta span{
+    border:1px solid var(--line);background:#fff;border-radius:99px;
+    padding:4px 12px;
+  }
+
+  /* ---------- sections ---------- */
+  section{margin-top:64px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+  .sec-num{
+    font-size:12px;font-weight:700;color:var(--accent);
+    border:1px solid var(--accent);border-radius:6px;
+    padding:2px 7px;letter-spacing:.06em;
+  }
+  h2{font-size:24px;letter-spacing:-.01em;margin:0;font-weight:700}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin:-12px 0 22px 46px;max-width:70ch}
+
+  /* ---------- big statement ---------- */
+  .statement{
+    border-left:4px solid var(--accent);
+    background:var(--accent-soft);
+    padding:22px 26px;border-radius:0 var(--radius) var(--radius) 0;
+    font-size:19px;line-height:1.5;font-weight:550;color:#0b3f3a;
+  }
+  .statement em{font-style:normal;font-weight:750}
+
+  /* ---------- flow timeline ---------- */
+  .flow{position:relative;margin:0;padding:0;list-style:none}
+  .flow::before{
+    content:"";position:absolute;left:19px;top:14px;bottom:26px;
+    width:2px;background:linear-gradient(var(--accent),#cfe3e0);
+  }
+  .step{position:relative;padding:0 0 26px 62px}
+  .step:last-child{padding-bottom:0}
+  .dot{
+    position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);
+    display:grid;place-items:center;
+    font-weight:750;font-size:15px;color:var(--accent);
+    box-shadow:0 0 0 5px var(--bg);
+  }
+  .step h3{margin:6px 0 4px;font-size:17px;font-weight:700}
+  .step p{margin:0;color:var(--ink-2);font-size:15px;max-width:70ch}
+  .tag{
+    display:inline-block;margin-top:8px;font-size:12px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:#0d1b22;color:#d6ece9;border-radius:6px;padding:3px 9px;
+  }
+
+  /* ---------- Q cards ---------- */
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .qcard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 20px;
+  }
+  .qcard .q{
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:650;margin-bottom:8px;
+  }
+  .qcard h3{margin:0 0 10px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .qcard p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .qcard .answer{
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:13.5px;color:var(--accent);font-weight:600;
+  }
+
+  /* ---------- architecture ---------- */
+  .arch{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .layer{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line)}
+  .layer:last-child{border-bottom:0}
+  .layer-label{
+    background:#f6f9fa;border-right:1px solid var(--line);
+    padding:16px 14px;font-size:12px;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--muted);font-weight:700;
+    display:flex;align-items:center;
+  }
+  .layer-body{padding:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .box{
+    border:1px solid var(--line);border-radius:9px;padding:8px 12px;
+    font-size:13.5px;background:#fff;color:var(--ink-2);
+  }
+  .box b{color:var(--ink);font-weight:650}
+  .box.hot{border-color:#bfe0dc;background:var(--accent-soft);color:#0b3f3a}
+
+  /* ---------- scorecard ---------- */
+  .score{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  }
+  .stat .n{font-size:28px;font-weight:750;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+  .tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f9fa;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  td.r{width:96px;text-align:right;white-space:nowrap}
+  .ok{color:var(--ok);font-weight:700}
+  .bad{color:var(--danger);font-weight:700}
+  .warnt{color:var(--warn);font-weight:700}
+
+  /* ---------- callout ---------- */
+  .callout{
+    border:1px solid #f0d9a8;background:var(--warn-soft);
+    border-radius:var(--radius);padding:20px 24px;margin-top:18px;
+  }
+  .callout h3{margin:0 0 8px;font-size:16px;font-weight:700;color:#6b4a06}
+  .callout p{margin:0 0 10px;font-size:14.5px;color:#5b4412}
+  .callout p:last-child{margin-bottom:0}
+  .callout code,.inline-code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.88em;background:rgba(0,0,0,.06);border-radius:5px;padding:1px 6px;
+  }
+
+  /* ---------- commands ---------- */
+  .cmd{
+    background:#0d1b22;color:#d9ece9;border-radius:12px;
+    padding:18px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13.5px;line-height:1.85;overflow-x:auto;
+  }
+  .cmd .c{color:#7f979d}
+  .cmd .p{color:#7dd3c0}
+
+  /* ---------- roles ---------- */
+  .roles td.c{text-align:center}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);
+  }
+
+  @media (max-width:820px){
+    .page{padding:36px 18px 64px}
+    h1{font-size:32px}
+    .qgrid{grid-template-columns:1fr}
+    .score{grid-template-columns:1fr 1fr}
+    .layer{grid-template-columns:1fr}
+    .layer-label{border-right:0;border-bottom:1px solid var(--line)}
+  }
+  @media print{
+    body{background:#fff}
+    .page{max-width:none;padding:0}
+    section{break-inside:avoid;margin-top:34px}
+    .step{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="eyebrow">Verification report &amp; one-page mental model</p>
+    <h1>Baladiya-Trust, <span>explained simply</span></h1>
+    <p class="lede">
+      A municipal budget platform where citizens propose works in Tunisian darja,
+      the crowd funds them by quadratic voting, site telemetry arrives over gRPC,
+      an AI agent refuses to pay when money runs ahead of the work, and every
+      payment is anchored in a hash chain you can recompute.
+    </p>
+    <div class="meta">
+      <span>Verified 5 Dec 2026</span>
+      <span>Python 3.14.3</span>
+      <span>86 / 86 tests OK</span>
+      <span>42 / 42 end-to-end</span>
+      <span>57 / 57 feature checks</span>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>If you remember one sentence</h2></div>
+    <div class="statement">
+      Everything that touches <em>money, identity and integrity</em> is real and tested.
+      Everything that touches <em>capturing the citizen's voice</em> (voice, photo) is simulated
+      and clearly labelled. That single split is the honest core of the project.
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>The journey of one project</h2></div>
+    <p class="sec-sub">Five stages. Each stage is a folder in the code, and each one answers a question the next stage depends on.</p>
+
+    <ol class="flow">
+      <li class="step">
+        <div class="dot">1</div>
+        <h3>A citizen writes a proposal in darja</h3>
+        <p>Text like <em>"n7ebbou tari9 fikrina"</em> is normalised (arabizi 7→h, 9→q, 3→a…),
+        given a category, and compared against existing proposals with trigrams + sequence
+        similarity to catch duplicates.</p>
+        <span class="tag">skills/darja_clusterer.py</span>
+      </li>
+      <li class="step">
+        <div class="dot">2</div>
+        <h3>The crowd funds it — quadratic, not linear</h3>
+        <p>Three people giving 1 TND each beats one person giving 3 TND. The formula
+        (Σ√c)² − Σc runs in integer millimes, so no floating-point rounding lies about money.
+        A nullifier makes a second vote from the same person impossible.</p>
+        <span class="tag">skills/quadratic_funding.py · skills/zk_residency_voter.py</span>
+      </li>
+      <li class="step">
+        <div class="dot">3</div>
+        <h3>The site sends telemetry over gRPC</h3>
+        <p>A binary <code class="inline-code">StreamProgress</code> call arrives signed with HMAC.
+        Three detectors look for trouble: the 20-point rule (money ahead of progress),
+        a z-score of 3, and an IsolationForest model.</p>
+        <span class="tag">grpc_service/ · core/ml.py</span>
+      </li>
+      <li class="step">
+        <div class="dot">4</div>
+        <h3>The agent audits before anyone is paid</h3>
+        <p>A LangGraph graph of 6 nodes walks the policy. If the work is behind the money,
+        it blocks, escalates, and writes a full trace you can read node by node.
+        It is deterministic by default; a local LLM is optional.</p>
+        <span class="tag">core/agent.py</span>
+      </li>
+      <li class="step">
+        <div class="dot">5</div>
+        <h3>A human approves, then it is anchored</h3>
+        <p>The agent never pays alone — an ADMIN must click "Approuver &amp; régler".
+        The tranche is then written into a keccak hash chain, and optionally sent to a
+        Solidity contract on Ganache. If no node is running, it falls back honestly
+        to <code class="inline-code">on_chain = false</code> instead of faking a receipt.</p>
+        <span class="tag">blockchain/ · contracts/BaladiyaTreasury.sol</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Four questions, four mechanisms</h2></div>
+    <p class="sec-sub">This is the fastest way to explain the project to a jury: every technical choice exists to answer one question.</p>
+
+    <div class="qgrid">
+      <div class="qcard">
+        <div class="q">Question 1</div>
+        <h3>Who is allowed to vote?</h3>
+        <p>A Merkle tree of resident commitments proves you belong to the municipality
+        without revealing who you are. A nullifier <code class="inline-code">keccak(secret, proposal, election)</code>
+        is stored with a <code class="inline-code">unique</code> constraint — so one person, one vote, enforced by the database.</p>
+        <div class="answer">→ Merkle proof + nullifier (not a zk-SNARK, and it says so)</div>
+      </div>
+
+      <div class="qcard">
+        <div class="q">Question 2</div>
+        <h3>How is the money shared?</h3>
+        <p>Quadratic funding rewards breadth of support over depth of wallet.
+        All arithmetic is in integer millimes, with the matching capped by the
+        municipality's envelope per category.</p>
+        <div class="answer">→ (Σ√c)² − Σc, exact integer maths</div>
+      </div>
+
+      <div class="qcard">
+        <div class="q">Question 3</div>
+        <h3>Did the work actually happen?</h3>
+        <p>Telemetry is signed and streamed. Rules and a model score it. The agent
+        reads the score and refuses payment when progress and disbursement diverge
+        too far.</p>
+        <div class="answer">→ HMAC gRPC + 20 % rule + z-score + IsolationForest</div>
+      </div>
+
+      <div class="qcard">
+        <div class="q">Question 4</div>
+        <h3>Why trust the record afterwards?</h3>
+        <p>Each tranche is hashed into a chain that any client can recompute. Modify
+        one entry and verification fails. The EVM receipt is queried for real —
+        never invented.</p>
+        <div class="answer">→ keccak registry, recomputable end to end</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>How the code is layered</h2></div>
+    <p class="sec-sub">One Django process serves the UI and the API; the gRPC server is a separate process; the chain is optional.</p>
+
+    <div class="arch">
+      <div class="layer">
+        <div class="layer-label">Presentation</div>
+        <div class="layer-body">
+          <div class="box hot"><b>SPA</b> app.js / app.css / index.html — 9 screens, no build step</div>
+          <div class="box"><b>Streamlit</b> dashboard.py (legacy, optional)</div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">API surface</div>
+        <div class="layer-body">
+          <div class="box"><b>REST</b> DRF · 29 endpoints</div>
+          <div class="box"><b>GraphQL</b> Strawberry + DataLoaders, depth ≤ 10</div>
+          <div class="box"><b>SSE</b> /api/events/ live push</div>
+          <div class="box"><b>JWT</b> 4 roles</div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Domain</div>
+        <div class="layer-body">
+          <div class="box hot"><b>services.py</b> QF, anchoring, policy</div>
+          <div class="box"><b>agent.py</b> LangGraph, 6 nodes</div>
+          <div class="box"><b>skills/</b> darja · QF · ZK</div>
+          <div class="box"><b>ml.py</b> anomaly detection</div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Integrations</div>
+        <div class="layer-body">
+          <div class="box"><b>gRPC</b> :50051 telemetry</div>
+          <div class="box"><b>MCP</b> 2 tools + 2 resources</div>
+          <div class="box"><b>n8n</b> 7-node workflow</div>
+          <div class="box"><b>Docker</b> web·grpc·db·anvil·n8n</div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Integrity</div>
+        <div class="layer-body">
+          <div class="box hot"><b>keccak</b> hash chain</div>
+          <div class="box"><b>Merkle</b> residency + nullifier</div>
+          <div class="box"><b>Solidity</b> BaladiyaTreasury.sol on Ganache</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>What I actually verified</h2></div>
+    <p class="sec-sub">Not "the files exist" — I copied the project into a sandbox, seeded it, started the real servers and ran the real checkers.</p>
+
+    <div class="score">
+      <div class="stat"><div class="n">86</div><div class="l">Django tests<br>all OK</div></div>
+      <div class="stat"><div class="n">42</div><div class="l">end-to-end HTTP<br>0 failures</div></div>
+      <div class="stat"><div class="n">57</div><div class="l">feature checks<br>0 failures</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">agent skills<br>all exercised</div></div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>README claim</th><th>How I checked</th><th class="r">Result</th></tr></thead>
+        <tbody>
+          <tr><td>86 tests, OK</td><td><code class="inline-code">manage.py test</code> on the real venv</td><td class="r ok">PASS</td></tr>
+          <tr><td>e2e: 42 controls</td><td>uvicorn + seeded DB + <code class="inline-code">e2e_check.py</code></td><td class="r ok">42 / 42</td></tr>
+          <tr><td>features: 57 controls</td><td>same stack + gRPC on :50051 + <code class="inline-code">feature_check.py</code></td><td class="r ok">57 / 57</td></tr>
+          <tr><td>3 skills (darja, QF, ZK)</td><td>Inspected all three + their assertions</td><td class="r ok">PASS</td></tr>
+          <tr><td>Quadratic formula (3×1 &gt; 1×3)</td><td>5649 millimes vs 0 millimes, measured</td><td class="r ok">PASS</td></tr>
+          <tr><td>Merkle proof + nullifier</td><td>Member accepted, outsider rejected, reuse flagged</td><td class="r ok">PASS</td></tr>
+          <tr><td>gRPC HMAC signing</td><td>Signed packet accepted, forged signature dropped</td><td class="r ok">PASS</td></tr>
+          <tr><td>MCP: 2 tools + 2 resources</td><td>Real calls returned real values</td><td class="r ok">PASS</td></tr>
+          <tr><td>Hash chain detects tampering</td><td>Modified entry → <code class="inline-code">verify_chain</code> = invalid</td><td class="r ok">PASS</td></tr>
+          <tr><td>29 REST endpoints, role guards</td><td>Cross-checked urls.py + 401/403 probes</td><td class="r ok">PASS</td></tr>
+          <tr><td>9 dashboard screens</td><td>All render functions + SSE + KPIs present in app.js</td><td class="r ok">PASS</td></tr>
+          <tr><td>Human approval before payment</td><td>CITIZEN and AUDITOR both get 403 on approve</td><td class="r ok">PASS</td></tr>
+          <tr><td>On-chain, but honest fallback</td><td>No node running → <code class="inline-code">on_chain=false</code>, no fake receipt</td><td class="r ok">PASS</td></tr>
+          <tr><td>Docs listed in §18</td><td>All 9 files present, incl. slides + PlantUML sources</td><td class="r ok">PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>One genuine discrepancy — fix the README you are holding</h3>
+      <p>The README you attached is an <b>older revision</b> than the code that actually runs. The live
+      <code class="inline-code">poc/</code> folder has moved on in three visible ways:</p>
+      <p>
+        Password <code class="inline-code">demo1234</code> → <code class="inline-code">Baladiya2026!</code> ·
+        Project codes <code class="inline-code">DEMO-LAG</code> → <code class="inline-code">PROP-1002</code> ·
+        Demo scenes 7 → 8 (a full browser walkthrough was added as scene 0).
+      </p>
+      <p>The project's own <code class="inline-code">poc/README.md</code> already says
+      <code class="inline-code">Baladiya2026!</code> and 8 scenes — so the code and its own docs agree.
+      Only the copy you attached is stale. That is a packaging issue, not a functional one.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Run it in three commands</h2></div>
+    <p class="sec-sub">The one that matters: never use <code class="inline-code">manage.py runserver</code> — GraphQL and SSE need ASGI.</p>
+
+    <div class="cmd">
+<span class="c"># once</span>
+cd poc
+<span class="p">python</span> -m venv .venv
+.\.venv\Scripts\Activate.ps1
+<span class="p">pip</span> install -r requirements.txt
+
+<span class="c"># every time</span>
+.\RUN_PROJECT.ps1
+
+<span class="c"># then open  http://127.0.0.1:8000/dashboard/</span>
+    </div>
+
+    <p style="margin-top:18px;font-size:14.5px;color:var(--ink-2)">
+      Then log in as <b>amina</b> / <b>Baladiya2026!</b> and follow the 2-minute path:
+      new project → vote 5 TND → switch to auditeur_kas and add telemetry at 10 % →
+      switch to admin and approve → check the registry. Every action fires an SSE event
+      and the overview updates without a reload.
+    </p>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Who can do what</h2></div>
+    <div class="tablewrap">
+      <table class="roles">
+        <thead><tr><th>Action</th><th class="c">CITIZEN</th><th class="c">AUDITOR</th><th class="c">ADMIN</th><th class="c">AGENT</th></tr></thead>
+        <tbody>
+          <tr><td>See projects, registry, live feed</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
+          <tr><td>Submit a proposal</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c bad">✘</td></tr>
+          <tr><td>Vote (once per project)</td><td class="c ok">✔</td><td class="c bad">✘</td><td class="c ok">✔</td><td class="c bad">✘</td></tr>
+          <tr><td>See anomalies / ML report</td><td class="c bad">✘</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c bad">✘</td></tr>
+          <tr><td>Add telemetry</td><td class="c bad">✘</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
+          <tr><td>Run the agent</td><td class="c bad">✘</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
+          <tr><td>Approve the payment</td><td class="c bad">✘</td><td class="c bad">✘</td><td class="c ok">✔</td><td class="c bad">✘</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted)">
+      Enforced in Django, not in the browser: the UI hides buttons, but a direct call
+      outside your role still returns 401 or 403. The test suite proves it for every action.
+    </p>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>What it does not do</h2></div>
+    <div class="statement" style="background:#f8fafb;border-left-color:#94a3b8;color:var(--ink-2)">
+      No zk-SNARK circuit — "ZK" here means Merkle membership plus a nullifier.
+      No voice recognition — darja is typed. No embeddings — trigrams and sequence matching.
+      Telemetry comes from a simulator, not a real site. The SSE broker lives in one process.
+      ML metrics are honest <em>on synthetic data</em>, not a field validation.
+      <br><br>
+      Saying this out loud is a strength, not a weakness. A jury trusts a bounded claim
+      far more than an unbounded one.
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Housekeeping: you have four copies</h2></div>
+    <p class="sec-sub">Worth tidying before you hand anything in.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Folder</th><th>What it is</th><th class="r">Status</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline-code">poc/</code></td><td>The live project — venv, seeded DB, deployed contract, newest README</td><td class="r ok">USE THIS</td></tr>
+          <tr><td><code class="inline-code">Baladiya-Trust_Track4/poc/</code></td><td>Older extract — matches the README you attached</td><td class="r warnt">ARCHIVE</td></tr>
+          <tr><td><code class="inline-code">Baladiya-Trust_Track42/poc/</code></td><td>Duplicate of Track4, identical contents</td><td class="r bad">DELETE</td></tr>
+          <tr><td><code class="inline-code">app/</code></td><td>Bare Django skeleton (2 apps, empty tests)</td><td class="r bad">UNRELATED</td></tr>
+          <tr><td><code class="inline-code">tunisovereign-…template/</code></td><td>Different, earlier project</td><td class="r bad">UNRELATED</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Verified against <code class="inline-code">C:\Users\Admin\Desktop\ds2 bayoudhi\poc</code> ·
+    Django 86/86 · e2e 42/42 · features 57/57 ·
+    <br>Reproduce with <code class="inline-code">.\RUN_PROJECT.ps1</code>, then
+    <code class="inline-code">python e2e_check.py</code> and <code class="inline-code">python feature_check.py</code>.
+  </footer>
+
+</div>
+</body>
+</html>

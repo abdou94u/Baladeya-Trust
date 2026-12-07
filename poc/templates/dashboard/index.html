@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baladiya-Trust — Gestion municipale participative</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="boot-inner"><div class="spinner"></div><span>Chargement de l'espace municipal…</span></div>
+</div>
+
+<!-- ============================================================ CONNEXION -->
+<div id="auth" class="auth hidden">
+  <section class="auth-visual">
+    <div class="brand">
+      <div class="brand-mark">BT</div>
+      <div>
+        <div class="brand-name">Baladiya-Trust</div>
+        <div class="brand-sub">Gestion participative municipale</div>
+      </div>
+    </div>
+
+    <div class="auth-hero">
+      <h1>Le budget municipal,<br><span>transparent et vérifiable.</span></h1>
+      <p>
+        Déposez une proposition, financez-la par vote quadratique, suivez les
+        chantiers en direct et vérifiez chaque règlement dans le registre.
+      </p>
+      <div class="auth-points">
+        <div class="auth-point"><i>1</i><span>Propositions en derja ou en français, coût estimé au m².</span></div>
+        <div class="auth-point"><i>2</i><span>Financement quadratique : beaucoup de petits votes pèsent plus qu'un gros.</span></div>
+        <div class="auth-point"><i>3</i><span>Télémétrie de chantier, détection d'anomalies et agent d'audit.</span></div>
+        <div class="auth-point"><i>4</i><span>Règlement validé par un administrateur puis ancré on-chain.</span></div>
+      </div>
+    </div>
+
+    <div class="auth-foot">
+      Plateforme de gestion du budget participatif.<br>
+      Accès réservé aux comptes habilités par la municipalité.
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-compact">
+        <div class="brand-mark">BT</div>
+        <div>
+          <div class="brand-name">Baladiya-Trust</div>
+          <div class="brand-sub">Gestion participative municipale</div>
+        </div>
+      </div>
+      <h2 id="authTitle">Connexion</h2>
+      <p id="authSub">Accédez à votre espace citoyen, auditeur ou administrateur.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Connexion</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Créer un compte</button>
+      </div>
+
+      <form id="loginForm" class="stack" autocomplete="on">
+        <label class="field"><span>Identifiant</span>
+          <input name="username" autocomplete="username" placeholder="votre identifiant" required>
+        </label>
+        <label class="field"><span>Mot de passe</span>
+          <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </label>
+        <button type="submit" class="primary">Se connecter</button>
+      </form>
+
+      <form id="registerForm" class="stack hidden" autocomplete="on">
+        <label class="field"><span>Identifiant</span>
+          <input name="username" autocomplete="username" placeholder="mon_identifiant" minlength="3" maxlength="32" required>
+        </label>
+        <label class="field"><span>Mot de passe (6 caractères minimum)</span>
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <label class="field"><span>Ma municipalité</span>
+          <select name="municipality" id="regMuni" required></select>
+        </label>
+        <button type="submit" class="primary">Créer mon compte citoyen</button>
+      </form>
+
+      <div id="authError" class="auth-error hidden"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================================== APPLICATION -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">BT</div>
+      <div>
+        <div class="brand-name">Baladiya-Trust</div>
+        <div class="brand-sub">Espace municipal</div>
+      </div>
+    </div>
+    <nav id="nav" class="sidebar-nav"></nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-note">
+        Système d'information municipal<br>
+        Budget participatif · v1.0
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Vue d'ensemble</h1>
+        <p id="pageSub">Budget participatif municipal · données en direct</p>
+      </div>
+      <div class="top-actions">
+        <div class="live"><span id="liveDot" class="live-dot"></span><span id="liveText">Connexion…</span></div>
+        <button id="refreshBtn" class="icon-btn" title="Rafraîchir">↻</button>
+        <div id="userChip" class="user-chip"></div>
+        <button id="logoutBtn" class="ghost">Déconnexion</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

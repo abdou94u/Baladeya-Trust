@@ -1,0 +1,12 @@
+@startuml states
+hide empty description
+
+[*] --> PROPOSED : proposition darja
+PROPOSED --> FUNDED : matching QF > 0 et politique OK
+FUNDED --> IN_PROGRESS : première télémétrie
+IN_PROGRESS --> BLOCKED : lag > 20 % ou |z| > 3
+BLOCKED --> IN_PROGRESS : correction vérifiée
+IN_PROGRESS --> DONE : avancement 100 %
+FUNDED --> BLOCKED : anomalie avant travaux
+DONE --> [*]
+@enduml

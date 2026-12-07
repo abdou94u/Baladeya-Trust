@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: baladiya
+      POSTGRES_USER: baladiya
+      POSTGRES_PASSWORD: baladiya
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baladiya -d baladiya"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:latest
+    command: ["anvil", "--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337"]
+    ports:
+      - "8545:8545"
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      anvil:
+        condition: service_started
+    environment:
+      POSTGRES_DB: baladiya
+      POSTGRES_USER: baladiya
+      POSTGRES_PASSWORD: baladiya
+      POSTGRES_HOST: db
+      WEB3_RPC_URL: http://anvil:8545
+      WEB3_CHAIN_ID: "31337"
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/baladiya
+      POC_LLM: "0"
+    ports:
+      - "8000:8000"
+
+  grpc:
+    build: .
+    command: ["python", "grpc_service/server.py"]
+    depends_on:
+      web:
+        condition: service_started
+    environment:
+      POSTGRES_DB: baladiya
+      POSTGRES_USER: baladiya
+      POSTGRES_PASSWORD: baladiya
+      POSTGRES_HOST: db
+      WEB3_RPC_URL: http://anvil:8545
+      WEB3_CHAIN_ID: "31337"
+    ports:
+      - "50051:50051"
+
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      GENERIC_TIMEZONE: Africa/Tunis
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+
+volumes:
+  pgdata:
+  n8ndata:

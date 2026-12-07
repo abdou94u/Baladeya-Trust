@@ -1,0 +1,98 @@
+@startuml classes
+skinparam classAttributeIconSize 0
+hide circle
+
+class Municipality {
+  +id : int
+  +code : str <<unique>>
+  +name : str
+  +governorate : str
+  +annual_budget_tnd : Decimal
+  +lat : float
+  +lon : float
+  +registry_root : str
+}
+
+class Citizen {
+  +id : int
+  +username : str
+  +secret : str
+  +role : Role
+  +user : User
+}
+
+class Project {
+  +id : int
+  +code : str <<unique>>
+  +category : str
+  +title_darja : str
+  +title_fr : str
+  +estimated_cost_tnd : Decimal
+  +disbursed_pct : float
+  +status : Status
+}
+
+class Contribution {
+  +id : int
+  +amount_tnd : Decimal
+  +nullifier : str <<unique>>
+  +created_at : datetime
+}
+
+class Reading {
+  +id : int
+  +metric_type : str
+  +value : float
+  +photo_hash : str
+  +timestamp : datetime
+}
+
+class Anomaly {
+  +id : int
+  +anomaly_type : str
+  +severity : Severity
+  +score : float
+  +model_score : float
+  +method : str
+  +lag_pct : float
+  +details : json
+}
+
+class LedgerEntry {
+  +index : int
+  +prev_hash : str
+  +commitment : str
+  +tx_hash : str
+  +payload : json
+  +created_at : datetime
+}
+
+class AgentRun {
+  +id : int
+  +thread_id : str
+  +trigger : str
+  +input_text : str
+  +project_code : str
+  +steps : json
+  +recommendation : str
+  +confidence : float
+}
+
+enum Project.Status {
+  PROPOSED
+  FUNDED
+  IN_PROGRESS
+  BLOCKED
+  DONE
+}
+
+Municipality "1" --> "*" Citizen : réside
+Municipality "1" --> "*" Project : propose
+Project "1" --> "*" Contribution : reçoit
+Citizen "1" --> "*" Contribution : vote
+Project "1" --> "*" Reading : télémétrie
+Project "1" --> "*" Anomaly : détecte
+Project "1" --> "*" AgentRun : audite
+Project "1" --> "*" LedgerEntry : ancre
+Project --> Project.Status
+@enduml

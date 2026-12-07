@@ -1,0 +1,31 @@
+@startuml sequence_grpc
+autonumber
+participant "Simulateur" as SIM
+participant "gRPC :50051" as GR
+participant "services" as SV
+database "Base" as DB
+participant "Agent LangGraph" as AG
+participant "Contrat EVM" as CH
+participant "Broker SSE" as SSE
+
+SIM -> GR : StreamProgress(PROGRESS, SPEND) signé HMAC
+GR -> GR : verify(packet) — rejette si HMAC invalide
+GR -> DB : bulk_create(Reading)
+GR -> SV : detect_and_record(project)
+SV -> DB : INSERT Anomaly (si CRITIQUE)
+SV -> SSE : emit_event("anomaly")
+alt sévérité CRITIQUE
+  GR -> AG : run_agent_loop(GRPC_ALERT)
+  AG -> AG : intake → context → ml_verify → policy_gate
+  alt avancement conforme
+    AG -> SV : anchor(payload)
+    SV -> CH : recordTranche(...)
+    CH --> SV : tx_hash réel
+    SV -> SSE : emit_event("settle")
+  else retard > 20 %
+    AG -> AG : replan (1 cycle) puis escalade
+    AG -> SSE : emit_event("agent")
+  end
+end
+GR --> SIM : IngestAck(accepted, anomaly_triggered, thread_id)
+@enduml

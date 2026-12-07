@@ -1,0 +1,35 @@
+syntax = "proto3";
+package baladiya;
+
+service WorksProgressService {
+  rpc StreamProgress(stream ProgressPacket) returns (IngestAck);
+  rpc AuditMilestone(AuditRequest) returns (AuditResponse);
+}
+
+message ProgressPacket {
+  string site_code = 1;
+  string proposal_code = 2;
+  string metric_type = 3;      // PROGRESS | PHOTO | GEO | SPEND
+  double value = 4;
+  string photo_hash = 5;       // keccak/sha256 of the photo, never the photo
+  string geo_hash = 6;         // H(lat|lng|salt)
+  string iso_timestamp = 7;
+  string signature_hmac = 8;
+}
+
+message IngestAck {
+  int32 accepted_count = 1;
+  bool anomaly_triggered = 2;
+  string agent_thread_id = 3;
+}
+
+message AuditRequest {
+  string proposal_code = 1;
+  string reason = 2;
+}
+
+message AuditResponse {
+  string status = 1;
+  string tx_hash = 2;
+  string thread_id = 3;
+}

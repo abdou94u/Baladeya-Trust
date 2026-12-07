@@ -1,0 +1,43 @@
+@startuml components
+skinparam componentStyle rectangle
+
+package "Client" {
+  [Navigateur\nDashboard + REST] as WEB
+  [Simulateur\ngRPC HMAC] as SIM
+  [n8n\nwebhook] as N8N
+  [Client MCP\nLLM externe] as MCPC
+}
+
+package "Django ASGI (uvicorn)" {
+  [REST DRF + JWT] as REST
+  [GraphQL Strawberry\n+ DataLoaders] as GQL
+  [SSE /api/events/] as SSE
+  [Agent LangGraph] as AG
+  [core/services.py] as SV
+  database "SQLite / PostgreSQL" as DB
+}
+
+package "Chaîne locale" {
+  [BaladiyaTreasury.sol] as SOL
+  database "Anvil / Ganache" as EVM
+}
+
+[gRPC server :50051] as GR
+[Serveur MCP] as MCP
+
+WEB --> REST
+WEB --> GQL
+WEB --> SSE
+SIM --> GR
+N8N --> REST
+MCPC --> MCP
+GR --> SV
+REST --> SV
+GQL --> DB
+AG --> SV
+SV --> DB
+SV --> SOL
+SOL --- EVM
+SV --> SSE
+SSE --> WEB
+@enduml

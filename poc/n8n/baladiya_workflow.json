@@ -1,0 +1,158 @@
+{
+  "name": "Baladiya-Trust — alerte anomalie",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "baladiya",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-baladiya",
+      "name": "Webhook baladiya",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-460, 0],
+      "webhookId": "baladiya"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://web:8000/api/auth/token/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"username\": \"auditeur_kas\",\n  \"password\": \"Baladiya2026!\"\n}",
+        "options": {}
+      },
+      "id": "login",
+      "name": "Login auditeur",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://web:8000/api/agent/run/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$json.access}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ project_code: $('Webhook baladiya').item.json.body.project_code, text: $('Webhook baladiya').item.json.body.text || 'audit automatique' }) }}",
+        "options": {}
+      },
+      "id": "run-agent",
+      "name": "Lancer l'agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-20, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "paid",
+              "leftValue": "={{$json.policy_ok}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-paid",
+      "name": "Tranche payée ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://web:8000/api/health/",
+        "options": {}
+      },
+      "id": "notify-ok",
+      "name": "Notifier succès",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, -90]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://web:8000/api/health/",
+        "options": {}
+      },
+      "id": "notify-escalation",
+      "name": "Notifier escalade",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 90]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { thread_id: $json.thread_id, policy_ok: $json.policy_ok, recommendation: $json.recommendation } }}",
+        "options": {}
+      },
+      "id": "respond",
+      "name": "Réponse",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [700, 0]
+    }
+  ],
+  "connections": {
+    "Webhook baladiya": {
+      "main": [[{"node": "Login auditeur", "type": "main", "index": 0}]]
+    },
+    "Login auditeur": {
+      "main": [[{"node": "Lancer l'agent", "type": "main", "index": 0}]]
+    },
+    "Lancer l'agent": {
+      "main": [[{"node": "Tranche payée ?", "type": "main", "index": 0}]]
+    },
+    "Tranche payée ?": {
+      "main": [
+        [{"node": "Notifier succès", "type": "main", "index": 0}],
+        [{"node": "Notifier escalade", "type": "main", "index": 0}]
+      ]
+    },
+    "Notifier succès": {
+      "main": [[{"node": "Réponse", "type": "main", "index": 0}]]
+    },
+    "Notifier escalade": {
+      "main": [[{"node": "Réponse", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "versionId": "baladiya-track4",
+  "active": false,
+  "tags": []
+}

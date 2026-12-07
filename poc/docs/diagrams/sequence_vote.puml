@@ -1,0 +1,24 @@
+@startuml sequence_vote
+autonumber
+actor Citoyen
+participant "REST /votes/" as API
+participant "services" as SV
+participant "Merkle + nullifier" as ZK
+database "Base" as DB
+participant "Broker SSE" as SSE
+
+Citoyen -> API : POST /api/votes/ (JWT, montant)
+API -> SV : make_nullifier(secret, project, élection)
+SV -> ZK : keccak(secret|project|election)
+ZK --> SV : nullifier 0x…
+SV -> DB : INSERT Contribution (nullifier UNIQUE)
+alt nullifier déjà utilisé
+  DB --> API : IntegrityError
+  API --> Citoyen : 409 Conflict
+else vote accepté
+  SV -> DB : SELECT contributions du projet
+  SV -> SV : qf_matching(amounts, enveloppe)
+  SV -> SSE : emit_event("vote", …)
+  API --> Citoyen : 201 + matching mis à jour
+end
+@enduml

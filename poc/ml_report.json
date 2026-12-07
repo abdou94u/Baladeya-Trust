@@ -1,0 +1,44 @@
+{
+  "n_samples": 300,
+  "n_anomalies": 112,
+  "contamination": 0.35,
+  "confusion_matrix": {
+    "labels": [
+      "normal",
+      "anomalie"
+    ],
+    "rows_true_columns_pred": [
+      [
+        177,
+        11
+      ],
+      [
+        4,
+        108
+      ]
+    ]
+  },
+  "per_class": {
+    "anomalie": {
+      "precision": 0.9076,
+      "recall": 0.9643,
+      "f1": 0.9351,
+      "support": 112
+    },
+    "normal": {
+      "precision": 0.9779,
+      "recall": 0.9415,
+      "f1": 0.9593,
+      "support": 188
+    }
+  },
+  "macro_f1": 0.9472,
+  "features": [
+    "lag_pct",
+    "abs_z",
+    "slope",
+    "volatility",
+    "spend_ratio",
+    "n_readings"
+  ]
+}

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets / environment files
+.env
+.env.*
+!.env.example
+*.env.local
+
+# Django / SQLite / runtime artifacts
+*.log
+db.sqlite3
+media/
+staticfiles/
+.run/
+
+# Foundry / Solidity artifacts
+cache/
+out/
+broadcast/
+
+# Node
+node_modules/
+
+# Local backups / old project snapshots (kept out of version control)
+_archive/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
